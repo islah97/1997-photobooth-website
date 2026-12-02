@@ -6,7 +6,7 @@ export const site = {
   name: "The 1997 Photobooth",
 
   /** Your live domain, e.g. "https://the1997photobooth.com". Used for search and social links. */
-  url: "https://the1997photobooth.netlify.app",
+  url: "https://1997-photobooth-website.vercel.app",
 
   /*
    * The booking system (its admin) supplies the WhatsApp number, packages, prices,
