@@ -17,7 +17,7 @@ export const site = {
   whatsappNumber: "601111401556",
 
   /** Booking system that every "book" button opens. */
-  bookingUrl: "https://photobooth-system-management.netlify.app",
+  bookingUrl: "https://the1997photobooth-system.vercel.app/",
 
   /** TODO: your Instagram profile link. */
   instagramUrl: "https://www.instagram.com/",
