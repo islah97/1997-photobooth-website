@@ -22,6 +22,7 @@ export function Hero({ hero, bookingUrl, designs }: Props) {
       <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_72%_0%,rgb(255_244_214/0.11),transparent_70%)]" />
       <div aria-hidden="true" className="ambient-glow top-1/4 -right-40 size-[44rem]" />
       <div aria-hidden="true" className="ambient-glow -bottom-72 -left-64 size-[36rem]" />
+      <div aria-hidden="true" className="camera-flash" />
 
       <div className="relative mx-auto grid w-full max-w-7xl items-center gap-16 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
         <div className="text-center lg:text-left">

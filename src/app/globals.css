@@ -61,7 +61,10 @@
 }
 
 @utility text-gold-gradient {
-  background-image: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa7c11 100%);
+  /* A wider band so a slow shimmer can travel across the letters. */
+  background-image: linear-gradient(110deg, #aa7c11 0%, #d4af37 25%, #f3e5ab 45%, #d4af37 65%, #aa7c11 100%);
+  background-size: 250% 100%;
+  background-position: 0% 50%;
   background-clip: text;
   color: transparent;
 }
@@ -98,4 +101,84 @@
 /* The page behind an open dialog stays put. */
 html:has(dialog[open]) {
   overflow: hidden;
+}
+
+/* ---------- Ambient motion: small, slow, and off for "reduce motion" ---------- */
+
+/* A light sweep across gold buttons every few seconds. */
+@utility btn-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%);
+    transform: translateX(-120%);
+    pointer-events: none;
+  }
+}
+
+/* The soft white burst of a camera flash. */
+@utility camera-flash {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 45% 55% at 75% 45%, rgb(255 250 235 / 0.16), transparent 70%);
+  opacity: 0;
+}
+
+@keyframes shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.75; transform: translate3d(0, 0, 0) scale(1); }
+  50% { opacity: 1; transform: translate3d(2rem, -1.5rem, 0) scale(1.08); }
+}
+
+@keyframes sheen {
+  0%, 70% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+@keyframes flash {
+  0%, 92%, 100% { opacity: 0; }
+  94% { opacity: 1; }
+}
+
+@keyframes icon-glow {
+  0%, 100% { filter: drop-shadow(0 0 0 transparent); transform: translateY(0); }
+  50% { filter: drop-shadow(0 0 6px rgb(212 175 55 / 0.65)); transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .text-gold-gradient {
+    animation: shimmer 8s ease-in-out infinite;
+  }
+
+  .ambient-glow {
+    animation: breathe 14s ease-in-out infinite;
+  }
+
+  .ambient-glow:nth-of-type(odd) {
+    animation-duration: 18s;
+    animation-direction: reverse;
+  }
+
+  .btn-sheen::after {
+    animation: sheen 5s ease-in-out 2s infinite;
+  }
+
+  .camera-flash {
+    animation: flash 9s ease-out 3s infinite;
+  }
+
+  .icon-glow {
+    animation: icon-glow 4s ease-in-out var(--glow-delay, 0s) infinite;
+  }
 }

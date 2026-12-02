@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { GoldParticles } from "@/components/ui/GoldParticles";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { site } from "@/config/site";
 import { loadBrandLogo, loadPage } from "@/lib/business";
@@ -64,6 +65,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         <MotionProvider>{children}</MotionProvider>
+        <GoldParticles />
       </body>
     </html>
   );

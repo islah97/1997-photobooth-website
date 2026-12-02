@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { GrowLine } from "./GrowLine";
 import { Reveal } from "./Reveal";
 
 type Props = {
@@ -22,7 +23,7 @@ export function Section({ id, eyebrow, title, subtitle, tone = "obsidian", child
           <h2 className="mt-5 text-4xl leading-tight font-medium text-balance sm:text-5xl">
             {title}
           </h2>
-          <div className="hairline mx-auto mt-7 w-32" />
+          <GrowLine className="mx-auto mt-7 w-32" />
           {subtitle && <p className="mt-7 leading-relaxed text-pretty">{subtitle}</p>}
         </Reveal>
         <div className="mt-16 sm:mt-20">{children}</div>

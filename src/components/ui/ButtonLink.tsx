@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
 
 const variants = {
-  gold: "bg-gold-gradient text-obsidian shadow-[0_0_28px_-8px_rgb(212_175_55/0.7)] hover:shadow-[0_0_40px_-6px_rgb(212_175_55/0.9)] hover:brightness-110",
+  gold: "btn-sheen bg-gold-gradient text-obsidian shadow-[0_0_28px_-8px_rgb(212_175_55/0.7)] hover:shadow-[0_0_40px_-6px_rgb(212_175_55/0.9)] hover:brightness-110",
   outline: "border border-gold/50 text-champagne hover:border-gold hover:bg-gold/10",
 };
 
