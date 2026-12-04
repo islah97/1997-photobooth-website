@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { GoldParticles } from "@/components/ui/GoldParticles";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { site } from "@/config/site";
@@ -66,6 +67,12 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         </noscript>
         <MotionProvider>{children}</MotionProvider>
         <GoldParticles />
+        {/* Visitor statistics. Counts only on the live domain, not on this computer. */}
+        <Script
+          src="https://cloud.umami.is/script.js"
+          data-website-id={site.umamiWebsiteId}
+          data-domains={new URL(site.url).hostname}
+        />
       </body>
     </html>
   );

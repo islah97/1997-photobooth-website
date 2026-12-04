@@ -19,6 +19,9 @@ export const site = {
   /** Booking system that every "book" button opens. */
   bookingUrl: "https://the1997photobooth-system.vercel.app/",
 
+  /** Visitor statistics at cloud.umami.is. This ID is public. */
+  umamiWebsiteId: "b3445c55-ac73-4a19-b25f-1d22bde42cac",
+
   /** TODO: your Instagram profile link. */
   instagramUrl: "https://www.instagram.com/",
 

@@ -15,7 +15,7 @@ export function FinalCta({ finalCta, bookingUrl }: { finalCta: Dictionary["final
               {finalCta.title}
             </h2>
             <p className="mx-auto mt-7 max-w-xl leading-relaxed text-pretty">{finalCta.subtitle}</p>
-            <ButtonLink href={bookingUrl} external className="mt-10">
+            <ButtonLink href={bookingUrl} data-umami-event="booking" data-umami-event-place="final-cta" external className="mt-10">
               {finalCta.button}
               <ArrowRight className="size-4" />
             </ButtonLink>

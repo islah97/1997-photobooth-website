@@ -57,6 +57,8 @@ export function Packages({ packages, tiers, extraHourPrice }: Props) {
                 </ul>
                 <ButtonLink
                   href={site.bookingUrl}
+                  data-umami-event="booking"
+                  data-umami-event-place="packages"
                   external
                   variant={isFeatured ? "gold" : "outline"}
                   className="w-full"

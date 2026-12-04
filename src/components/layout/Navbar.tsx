@@ -89,7 +89,7 @@ export function Navbar({ locale, logo, nav, bookingUrl, enquiryUrl, enquiryLabel
           >
             <MessageCircle className="size-5" strokeWidth={1.5} />
           </a>
-          <ButtonLink href={bookingUrl} external size="sm" className="hidden! sm:inline-flex!">
+          <ButtonLink href={bookingUrl} data-umami-event="booking" data-umami-event-place="navbar" external size="sm" className="hidden! sm:inline-flex!">
             {nav.cta}
           </ButtonLink>
           <button
@@ -130,7 +130,7 @@ export function Navbar({ locale, logo, nav, bookingUrl, enquiryUrl, enquiryLabel
               </li>
             ))}
             <li className="pt-4">
-              <ButtonLink href={bookingUrl} external className="w-full">
+              <ButtonLink href={bookingUrl} data-umami-event="booking" data-umami-event-place="navbar" external className="w-full">
                 {nav.cta}
               </ButtonLink>
             </li>

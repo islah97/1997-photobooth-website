@@ -35,7 +35,7 @@ export function Hero({ hero, bookingUrl, designs }: Props) {
             {hero.subtitle}
           </p>
           <div className="mt-10 flex animate-rise flex-col gap-4 [animation-delay:.3s] sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
-            <ButtonLink href={bookingUrl} external>
+            <ButtonLink href={bookingUrl} data-umami-event="booking" data-umami-event-place="hero" external>
               {hero.primaryCta}
               <ArrowRight className="size-4" />
             </ButtonLink>
