@@ -219,6 +219,8 @@ const ms = {
     followLabel: "Ikuti Kami",
     contactLabel: "Hubungi",
     rights: "Hak cipta terpelihara.",
+    visitorsToday: "Pelawat hari ini",
+    visitorsMonth: "Bulan ini",
   },
   backToTop: "Kembali ke atas",
   whatsapp: {

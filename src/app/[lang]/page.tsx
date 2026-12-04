@@ -27,6 +27,9 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
     ? { src: brandLogo.src, width: brandLogo.width, height: brandLogo.height }
     : site.logo;
   const enquiryUrl = buildWhatsAppUrl(business.whatsappNumber, dict.whatsapp.message);
+  const { SUPABASE_URL: url, SUPABASE_PUBLISHABLE_KEY: key } = process.env;
+  // The publishable key is made for browsers; the database rules decide what it can do.
+  const visitorSource = url && key ? { url, key, liveHost: new URL(site.url).hostname } : undefined;
 
   return (
     <>
@@ -74,6 +77,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
         instagramUrl={saved.instagramUrl}
         enquiryUrl={enquiryUrl}
         year={new Date().getFullYear()}
+        visitorSource={visitorSource}
       />
       <BackToTop label={dict.backToTop} />
       <FloatingWhatsApp href={enquiryUrl} label={dict.whatsapp.label} />

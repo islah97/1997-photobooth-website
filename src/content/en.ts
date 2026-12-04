@@ -221,6 +221,8 @@ const en: typeof ms = {
     followLabel: "Follow",
     contactLabel: "Contact",
     rights: "All rights reserved.",
+    visitorsToday: "Visitors today",
+    visitorsMonth: "This month",
   },
   backToTop: "Back to top",
   whatsapp: {

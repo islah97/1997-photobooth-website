@@ -32,7 +32,7 @@ test("every package has a price, and 2R is the highlighted one", () => {
 });
 
 test("booking goes to the booking system and enquiries to the business WhatsApp", () => {
-  assert.equal(site.bookingUrl, "https://photobooth-system-management.netlify.app");
+  assert.equal(site.bookingUrl, "https://the1997photobooth-system.vercel.app/");
   assert.equal(site.whatsappNumber, "601111401556");
 });
 

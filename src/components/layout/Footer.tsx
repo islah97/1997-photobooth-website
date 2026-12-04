@@ -4,6 +4,7 @@ import { ThreadsIcon, TikTokIcon } from "@/components/ui/SocialIcons";
 import { site } from "@/config/site";
 import type { Dictionary } from "@/lib/i18n";
 import { Logo, type LogoImage } from "./Logo";
+import { VisitorCounter, type VisitorSource } from "./VisitorCounter";
 
 type Props = {
   logo: LogoImage;
@@ -12,9 +13,10 @@ type Props = {
   serviceArea: string;
   instagramUrl: string;
   year: number;
+  visitorSource?: VisitorSource;
 };
 
-export function Footer({ logo, footer, enquiryUrl, serviceArea, instagramUrl, year }: Props) {
+export function Footer({ logo, footer, enquiryUrl, serviceArea, instagramUrl, year, visitorSource }: Props) {
   const linkStyle = "inline-flex items-center gap-3 text-sm transition-colors hover:text-champagne";
   const socials = [
     { name: "Instagram", href: instagramUrl, Icon: InstagramIcon },
@@ -59,7 +61,10 @@ export function Footer({ logo, footer, enquiryUrl, serviceArea, instagramUrl, ye
           </div>
         </div>
         <div className="hairline mt-16" />
-        <p className="mt-8 text-center text-xs tracking-wider">
+        {visitorSource && (
+          <VisitorCounter source={visitorSource} todayLabel={footer.visitorsToday} monthLabel={footer.visitorsMonth} />
+        )}
+        <p className="mt-3 text-center text-xs tracking-wider">
           © {year} {site.name}. {footer.rights}
         </p>
       </div>
