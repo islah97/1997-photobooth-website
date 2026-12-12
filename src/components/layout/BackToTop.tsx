@@ -3,17 +3,15 @@
 import { ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
 
-/** Distance from the bottom of the page at which the button appears. */
-const NEAR_BOTTOM = 700;
-
-/** Appears near the end of the page and takes the visitor straight back to the top. */
+/** Appears once the visitor is halfway down the page and takes them straight back to the top. */
 export function BackToTop({ label }: { label: string }) {
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
     const update = () => {
       const { scrollY, innerHeight } = window;
-      setShown(scrollY > innerHeight && scrollY + innerHeight >= document.documentElement.scrollHeight - NEAR_BOTTOM);
+      const scrollable = document.documentElement.scrollHeight - innerHeight;
+      setShown(scrollY > innerHeight && scrollY >= scrollable / 2);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });

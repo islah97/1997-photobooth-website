@@ -11,6 +11,9 @@ import type { StripDesign } from "@/lib/site-content";
 
 type Category = "strips" | "booth" | "moments";
 
+/** How many photos of each kind "All" shows; the full set sits behind each filter. */
+const ALL_PER_CATEGORY = 4;
+
 export type GalleryItem = {
   category: Category;
   caption: string;
@@ -58,7 +61,14 @@ export function GalleryGrid({ items, filters, filterLabel, stripCaption, zoomLab
   );
   // If "All" is empty (only strips uploaded), open on the first filter that has photos.
   const filter = options.includes(chosen) ? chosen : options[0];
-  const visible = items.filter((item) => inFilter(item, filter));
+  const visible =
+    filter === "all"
+      ? items.filter(
+          (item) =>
+            inFilter(item, "all") &&
+            items.filter((other) => other.category === item.category).indexOf(item) < ALL_PER_CATEGORY,
+        )
+      : items.filter((item) => inFilter(item, filter));
 
   return (
     <Reveal>
