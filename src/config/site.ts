@@ -17,7 +17,7 @@ export const site = {
   whatsappNumber: "601111401556",
 
   /** Booking system that every "book" button opens. */
-  bookingUrl: "https://the1997photobooth-system.vercel.app/",
+  bookingUrl: "https://booking.the1997photobooth.my/",
 
   /** Visitor statistics at cloud.umami.is. This ID is public. */
   umamiWebsiteId: "b3445c55-ac73-4a19-b25f-1d22bde42cac",
