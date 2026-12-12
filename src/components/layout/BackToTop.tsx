@@ -3,15 +3,16 @@
 import { ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
 
-/** Appears once the visitor is halfway down the page and takes them straight back to the top. */
+/** How far down, in pixels, the visitor scrolls before the button appears. */
+const SHOW_AFTER = 300;
+
+/** Appears as soon as the visitor scrolls down a little and takes them straight back to the top. */
 export function BackToTop({ label }: { label: string }) {
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
     const update = () => {
-      const { scrollY, innerHeight } = window;
-      const scrollable = document.documentElement.scrollHeight - innerHeight;
-      setShown(scrollY > innerHeight && scrollY >= scrollable / 2);
+      setShown(window.scrollY > SHOW_AFTER);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
