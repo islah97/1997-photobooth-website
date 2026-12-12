@@ -1,8 +1,9 @@
 "use client";
 
-import { Menu, MessageCircle, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import type { Dictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/locales";
 import { LanguageSwitch } from "./LanguageSwitch";
@@ -87,7 +88,7 @@ export function Navbar({ locale, logo, nav, bookingUrl, enquiryUrl, enquiryLabel
             title={enquiryLabel}
             className="flex size-10 shrink-0 items-center justify-center rounded-full border border-gold/50 text-champagne transition duration-300 hover:border-gold hover:bg-gold hover:text-obsidian"
           >
-            <MessageCircle className="size-5" strokeWidth={1.5} />
+            <WhatsAppIcon className="size-5" />
           </a>
           <ButtonLink href={bookingUrl} data-umami-event="booking" data-umami-event-place="navbar" external size="sm" className="hidden! sm:inline-flex!">
             {nav.cta}
